@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { register } from '../services/api';
+import { register } from '../services/api'; // 👈 IMPORTANT
 
 function Register() {
   const [user, setUser] = useState({ username: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await axios.post('/api/auth/register', user);
+      await register(user);   // 👈 SAME api instance
       navigate('/login');
     } catch (err) {
       alert('Registration failed');
